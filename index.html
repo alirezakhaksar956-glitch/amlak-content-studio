@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3f5f2">
+<meta name="robots" content="noindex,nofollow">
+<title>استودیو فایل و محتوای ملک | املاک مهندسان</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='14' width='64' height='64' fill='%23184880'/%3E%3Cpath d='M14 34l18-16 18 16v16H38V38H26v12H14z' fill='%23fff'/%3E%3Cpath d='M39 18h8v10l-8-7z' fill='%23e7893b'/%3E%3C/svg%3E">
+
+<style>
+:root{--navy:#184880;--teal:#087e80;--orange:#e7893b;--paper:#f3f5f2;--ink:#17344a;--muted:#687a82;--line:#e4e9e5;--cream:#fbfaf6;--font:'Tahoma','Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#e8ece9;color:var(--ink);font-family:var(--font)}
+body{padding:20px}
+.app{max-width:1460px;margin:0 auto;display:grid;grid-template-columns:minmax(315px,405px) minmax(0,1fr);gap:22px;align-items:start}
+.editor{background:#fff;border:1px solid #dfe6e2;border-radius:22px;padding:20px;box-shadow:0 12px 35px #17344a12;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}
+.editor h1{font-size:21px;line-height:1.5;margin:0;color:var(--navy)}
+.intro{font-size:12px;line-height:1.9;color:#64767c;margin:4px 0 16px}
+.group-title{display:flex;align-items:center;gap:8px;margin:19px 0 9px;font-size:14px;font-weight:900;color:var(--navy)}
+.group-title:before{content:"";width:5px;height:18px;border-radius:5px;background:var(--orange)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field.wide{grid-column:1/-1}
+.field label{font-size:12px;color:#65777e;font-weight:800}
+.field input,.field textarea,.field select{width:100%;min-height:46px;border:1px solid #dfe5e2;border-radius:11px;background:#fcfdfb;padding:9px 10px;font:16px var(--font);color:#193748;outline:none}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#338c8c;box-shadow:0 0 0 3px #087e801a}
+.field input[type=file]{direction:ltr;font:12px Arial,sans-serif;padding:8px}
+.field input[type=color]{height:42px;padding:4px;cursor:pointer}
+.field textarea{resize:vertical;min-height:58px;line-height:1.7}
+.helper{font-size:11px;line-height:1.8;color:#7a898e;margin:7px 0 0}
+.actions{display:flex;gap:9px;position:sticky;bottom:-20px;background:#fff;padding:13px 0 2px;margin-top:12px}
+button{border:0;border-radius:12px;padding:13px 12px;font:800 13px var(--font);cursor:pointer}
+button:active{transform:scale(.985)}
+.primary{flex:1;background:var(--navy);color:white}.secondary{background:#eef3f0;color:var(--navy)}
+.status{min-height:20px;margin-top:8px;text-align:center;color:#327068;font-size:11px}
+.preview{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}
+.preview-label{font-size:12px;color:#576c72}
+.frame{width:min(100%,720px);aspect-ratio:4/5;position:relative;overflow:hidden}
+#poster{width:1080px;height:1350px;position:absolute;top:0;left:0;transform-origin:top left;overflow:hidden;direction:rtl;color:var(--ink);font-family:var(--font);padding:42px 46px 36px;display:grid;grid-template-areas:"topbar" "headline" "gallery" "details" "footer";grid-template-rows:82px 112px 560px 288px 1fr;gap:16px;background-color:var(--paper);background-image:radial-gradient(circle at 3% 2%,rgba(8,126,128,.11),transparent 19%),radial-gradient(circle at 100% 100%,rgba(231,137,59,.10),transparent 20%),repeating-linear-gradient(135deg,transparent 0,transparent 70px,rgba(24,72,128,.018) 71px,transparent 73px)}
+#poster>*{position:relative;z-index:1;min-width:0}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid rgba(24,72,128,.12);padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:14px;min-width:0}
+.brand-mark-wrap{width:91px;height:70px;border-radius:15px;background:#fff;border:1px solid rgba(24,72,128,.12);display:grid;place-items:center;overflow:hidden;flex:none}
+.brand-mark{width:82px;height:68px;object-fit:contain}
+.brand-copy{min-width:0}
+.brand-name{font-size:27px;line-height:1.45;font-weight:900;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-tagline{font-size:12px;font-weight:700;color:var(--teal);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-meta{display:flex;align-items:center;gap:9px}
+.code-chip{display:flex;gap:8px;align-items:center;padding:11px 15px;border-radius:13px;background:#fff;border:1px solid rgba(24,72,128,.12);font-size:18px;color:#5c6f76;font-weight:700;white-space:nowrap}
+.code-chip b{font-size:26px;color:var(--navy);font-weight:900}
+.deal-chip{background:var(--orange);color:#fff;padding:12px 19px;border-radius:13px;font-size:24px;font-weight:900;white-space:nowrap;box-shadow:0 5px 12px #e7893b25}
+.headline{display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0}
+.eyebrow{font-family:var(--font);font-size:16px;line-height:1.5;color:var(--teal);font-weight:700;letter-spacing:normal}
+.listing-title{font-size:39px;line-height:1.4;font-weight:800;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.location{display:flex;align-items:center;gap:7px;font-size:18px;line-height:1.55;color:#687a82;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.location svg{width:17px;height:17px;flex:none}
+.gallery{display:grid;grid-template-columns:1.68fr 1fr;gap:15px;direction:rtl;min-height:0}
+.photo{position:relative;overflow:hidden;border-radius:25px;background:linear-gradient(145deg,#e9efeb,#dbe5e1 54%,#efe8dd);border:1px solid rgba(24,72,128,.08);display:flex;align-items:center;justify-content:center;color:#587276;min-width:0;min-height:0}
+.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 62%,rgba(15,39,54,.20));pointer-events:none}
+.photo img{display:none;width:100%;height:100%;object-fit:cover;object-position:center center;position:absolute;inset:0}
+.photo.has-image img{display:block}
+.placeholder{display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center;padding:22px;z-index:1}
+.placeholder svg{width:48px;height:48px;opacity:.72}
+.placeholder b{font-size:18px;color:#49646b}
+.placeholder span{font-size:12px;line-height:1.7;color:#6b8184}
+.photo.has-image .placeholder{display:none}
+.photo-main{box-shadow:0 12px 24px #17344a10}
+.photo-side{display:grid;grid-template-rows:1fr 1fr;gap:15px;min-height:0}
+.photo-small{border-radius:22px}
+.photo-label{position:absolute;z-index:2;bottom:15px;right:16px;border-radius:11px;background:rgba(24,72,128,.91);color:white;padding:8px 12px;font-size:12px;font-weight:900;border:1px solid #ffffff48}
+.details{display:grid;grid-template-columns:1fr 315px;gap:16px;min-height:0}
+.details-main{border:1px solid rgba(24,72,128,.10);border-radius:22px;background:rgba(255,255,255,.91);padding:16px;display:flex;flex-direction:column;justify-content:flex-start;gap:12px;min-width:0;box-shadow:0 9px 20px #17344a08}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{min-width:0;min-height:86px;padding:12px 13px;border-radius:15px;background:#f5f8f5;border:1px solid #e9efea;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px}
+.stat>div{display:flex;align-items:baseline;min-width:0;gap:2px}
+.stat-label{font-size:18px;color:#718186;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat-value{font-size:34px;line-height:1.25;color:var(--navy);font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat-unit{font-size:17px;color:#6e8284;font-weight:700;margin-right:3px}
+.features{border-top:1px solid #e8ede8;padding-top:12px;display:flex;align-items:flex-start;gap:8px;color:#3d6468;font-size:16px;line-height:1.65;font-weight:800}
+.features svg{width:18px;height:18px;flex:none;color:var(--orange);margin-top:2px}
+.features-label{color:var(--navy);white-space:nowrap}
+.price-box{border-radius:22px;background:linear-gradient(145deg,var(--navy),#143e68);padding:20px 22px;color:#fff;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;box-shadow:0 12px 23px #18488024}
+.price-box:before{content:"";position:absolute;left:-65px;top:-82px;width:220px;height:220px;border:1px solid rgba(255,255,255,.12);border-radius:50%;box-shadow:0 0 0 22px rgba(255,255,255,.035),0 0 0 46px rgba(255,255,255,.025)}
+.price-box:after{content:"";position:absolute;right:22px;top:0;width:5px;height:46px;border-radius:0 0 5px 5px;background:var(--orange)}
+.price-label{font-size:16px;color:#cad9df;font-weight:800;position:relative;z-index:1}
+.price-value{font-size:34px;font-weight:900;line-height:1.45;margin-top:8px;color:#fff;position:relative;z-index:1;overflow-wrap:anywhere}
+.price-per-meter{font-size:18px;color:#d8e8ef;font-weight:800;margin-top:3px;position:relative;z-index:1} .price-note{font-size:15px;color:#ffd093;font-weight:800;margin-top:8px;position:relative;z-index:1}
+.footer{display:flex;justify-content:space-between;align-items:center;gap:17px;border-top:1px solid rgba(24,72,128,.14);padding-top:15px;min-width:0}
+.footer-brand{display:flex;flex-direction:column;gap:3px;min-width:0}
+.footer-brand b{font-size:15px;color:var(--navy);font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.footer-brand span{font-size:10px;color:#718186}
+.contacts{display:flex;align-items:center;gap:10px;direction:ltr;flex:none}
+.phone-icon{width:38px;height:38px;border-radius:13px;background:#faead8;display:grid;place-items:center;color:#cf7730}
+.phone-icon svg{width:19px;height:19px}
+.phones{display:flex;flex-direction:column;gap:6px;font:700 24px Arial,sans-serif;color:var(--navy);direction:ltr;text-align:left}
+.cta{background:var(--teal);color:#fff;border-radius:13px;padding:12px 15px;font-size:12px;font-weight:900;white-space:nowrap;box-shadow:0 6px 14px #087e801c}
+#poster>.topbar{grid-area:topbar}#poster>.headline{grid-area:headline}#poster>.gallery{grid-area:gallery}#poster>.details{grid-area:details}#poster>.footer{grid-area:footer}
+.template-help{margin:-5px 0 8px}.template-picker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.template-card{min-width:0;padding:6px 4px 7px;background:#f8faf8;border:1px solid #e1e8e4;border-radius:11px;color:#65777e;display:flex;flex-direction:column;align-items:center;gap:5px;font:800 9px var(--font);line-height:1.5}.template-card[aria-pressed="true"]{background:#f0f8f5;border:2px solid var(--teal);color:var(--navy);padding:5px 3px 6px;box-shadow:0 3px 10px #087e8012}.template-thumb{width:100%;max-width:50px;aspect-ratio:4/5;overflow:hidden;display:grid;grid-template-rows:15% 20% 39% 16% 10%;gap:2px;padding:3px;border-radius:4px;background:#f3f5f2;border:1px solid #dbe4df}.template-thumb i{display:block;border-radius:2px;background:#fff}.template-thumb i:first-child{background:var(--navy)}.template-thumb i:nth-child(2){background:#e4eeea}.template-thumb i:nth-child(3){background:linear-gradient(135deg,#d6e7e1,#91b5ac 52%,#e8d8c5)}.template-thumb i:nth-child(4){background:#fff;border:1px solid #e8ece7}.template-thumb i:nth-child(5){background:var(--teal)}.thumb-photo{grid-template-rows:14% 42% 15% 20% 9%}.thumb-photo i:nth-child(2){grid-row:3;background:#e6ece7}.thumb-photo i:nth-child(3){grid-row:2}.thumb-editorial{background:#faf8f2;padding:4px;border-radius:2px}.thumb-editorial i:first-child{background:var(--navy);border-radius:0}.thumb-editorial i:nth-child(2){background:#f3f0e7;border-right:3px solid var(--orange);border-radius:0}.thumb-editorial i:nth-child(3){background:linear-gradient(135deg,#d8e6df,#8fb4a9);border-radius:0}.thumb-editorial i:nth-child(4){background:#faf8f2;border-bottom:1px solid var(--teal);border-radius:0}.thumb-editorial i:nth-child(5){background:var(--navy);border-radius:0}.thumb-luxury{background:var(--navy);border-color:var(--orange);padding:4px;border-radius:2px}.thumb-luxury i:first-child{background:#fff;border-bottom:2px solid var(--orange)}.thumb-luxury i:nth-child(2){background:var(--navy);border:1px solid #e7893b}.thumb-luxury i:nth-child(3){background:linear-gradient(135deg,#d6e7e1,#8d9d98 50%,#d1b991)}.thumb-luxury i:nth-child(4){background:#f8f6ef}.thumb-luxury i:nth-child(5){background:var(--orange)}.thumb-deal{grid-template-rows:13% 14% 16% 37% 12% 8%}.thumb-deal i:nth-child(2){background:#e8ece8}.thumb-deal i:nth-child(3){background:var(--navy);border-radius:3px}.thumb-deal i:nth-child(4){background:linear-gradient(135deg,#d6e7e1,#91b5ac 52%,#e8d8c5)}.thumb-deal i:nth-child(5){background:#fff}.thumb-deal i:nth-child(6){background:var(--teal)}.format-field{margin-top:9px}.format-field .field select{font-weight:700;color:var(--navy)}
+.preview-label{direction:rtl}
+#poster[data-template="photo"]{grid-template-areas:"topbar" "gallery" "headline" "details" "footer";grid-template-rows:82px 560px 112px 288px 1fr}
+#poster[data-template="photo"] .gallery{display:block;position:relative}
+#poster[data-template="photo"] .photo-main{position:absolute;inset:0;border-radius:28px}
+#poster[data-template="photo"] .photo-side{position:absolute;z-index:3;left:18px;bottom:18px;width:280px;height:195px;grid-template-columns:1fr 1fr;grid-template-rows:1fr;gap:10px}
+#poster[data-template="photo"] .photo-small{border:3px solid #fff;border-radius:16px;box-shadow:0 8px 22px #17344a38}
+#poster[data-template="photo"] .photo-small .photo-label{right:7px;bottom:7px;padding:6px 8px;font-size:10px}
+#poster[data-template="photo"] .headline{border-right:6px solid var(--orange);padding-right:16px}
+#poster[data-template="editorial"]{background-color:var(--paper);background-image:linear-gradient(90deg,transparent 0 92%,rgba(8,126,128,.06) 92% 100%)}
+#poster[data-template="editorial"] .topbar{border-bottom:2px solid var(--navy)}
+#poster[data-template="editorial"] .headline{border-right:8px solid var(--orange);padding-right:18px}
+#poster[data-template="editorial"] .gallery .photo{border-radius:8px;border:0}
+#poster[data-template="editorial"] .photo-label{right:0;bottom:0;border-radius:0 10px 0 0;background:var(--teal)}
+#poster[data-template="editorial"] .details-main{background:transparent;border:0;border-radius:0;box-shadow:none;padding:8px 4px}
+#poster[data-template="editorial"] .stat{background:transparent;border:0;border-bottom:2px solid var(--teal);border-radius:0;padding:8px 5px}
+#poster[data-template="editorial"] .price-box{border-radius:5px;background:var(--navy);box-shadow:none}
+#poster[data-template="editorial"] .footer{border-top:2px solid var(--navy)}
+#poster[data-template="luxury"] .topbar{background:var(--navy);border:2px solid var(--orange);border-radius:17px;padding:8px 16px}
+#poster[data-template="luxury"] .brand-name,#poster[data-template="luxury"] .footer-brand b{color:#fff}
+#poster[data-template="luxury"] .brand-tagline,#poster[data-template="luxury"] .footer-brand span{color:#dcebe8}
+#poster[data-template="luxury"] .headline{text-align:center;align-items:center}
+#poster[data-template="luxury"] .listing-title{font-size:42px}
+#poster[data-template="luxury"] .gallery .photo{border:4px solid #fff;border-radius:15px;box-shadow:0 12px 26px #17344a24}
+#poster[data-template="luxury"] .photo-label{background:var(--navy);border:1px solid var(--orange)}
+#poster[data-template="luxury"] .details-main{border:2px solid rgba(24,72,128,.18);background:#fff;border-radius:15px}
+#poster[data-template="luxury"] .price-box{border:2px solid var(--orange);background:linear-gradient(145deg,var(--navy),var(--teal));border-radius:15px}
+#poster[data-template="luxury"] .footer{background:var(--navy);border:0;border-radius:15px;padding:12px 18px}
+#poster[data-template="luxury"] .phones{color:#fff}
+#poster[data-template="minimal"] .topbar{border-bottom:2px solid var(--teal)}
+#poster[data-template="minimal"] .brand-mark-wrap{border:0;background:transparent}
+#poster[data-template="minimal"] .headline{border-right:3px solid var(--teal);padding-right:16px}
+#poster[data-template="minimal"] .eyebrow{color:var(--orange)}
+#poster[data-template="minimal"] .gallery .photo{border-radius:12px}
+#poster[data-template="minimal"] .details-main{background:transparent;border:0;box-shadow:none;padding:8px 2px}
+#poster[data-template="minimal"] .stat{background:#fff;border:0;border-radius:8px;border-right:3px solid var(--teal);box-shadow:0 4px 12px #17344a0b}
+#poster[data-template="minimal"] .price-box{border-radius:10px;background:#fff;border:2px solid var(--navy);color:var(--navy);box-shadow:none}
+#poster[data-template="minimal"] .price-label,#poster[data-template="minimal"] .price-value{color:var(--navy)}
+#poster[data-template="minimal"] .price-per-meter{color:var(--teal)}
+#poster[data-template="minimal"] .price-note{color:#9a5d22}
+#poster[data-template="minimal"] .footer{border-top:2px solid var(--teal)}
+#poster[data-template="deal"]{grid-template-areas:"topbar" "headline" "price" "gallery" "info" "footer";grid-template-rows:74px 100px 140px 470px 260px 1fr;gap:16px}
+#poster[data-template="deal"] .details{display:contents}
+#poster[data-template="deal"] .price-box{grid-area:price;min-height:0;flex-direction:row;align-items:center;justify-content:space-between;gap:22px;padding:18px 28px;border-radius:18px}
+#poster[data-template="deal"] .price-box:before{left:-35px;top:-130px}
+#poster[data-template="deal"] .price-value{font-size:34px;margin:0}
+#poster[data-template="deal"] .price-per-meter{font-size:17px}
+#poster[data-template="deal"] .gallery{grid-area:gallery}
+#poster[data-template="deal"] .details-main{grid-area:info;min-height:0;padding:12px;gap:8px}
+#poster[data-template="deal"] .stat{min-height:86px;padding:8px 10px}
+#poster[data-template="deal"] .footer{grid-area:footer}
+#poster[data-format="story"]{height:1920px;padding:42px 46px 42px;gap:18px;grid-template-rows:95px 170px 815px 465px 1fr}
+#poster[data-format="story"][data-template="photo"]{grid-template-rows:95px 815px 170px 465px 1fr}
+#poster[data-format="story"][data-template="deal"]{grid-template-rows:92px 150px 175px 670px 400px 1fr;gap:14px}
+#poster[data-format="square"]{height:1080px;padding:30px 42px;gap:12px;grid-template-rows:65px 92px 370px 255px 1fr}
+#poster[data-format="square"][data-template="photo"]{grid-template-rows:65px 370px 92px 255px 1fr}
+#poster[data-format="square"][data-template="deal"]{grid-template-rows:60px 80px 100px 300px 230px 1fr;gap:12px}
+#poster[data-format="square"] .brand-mark-wrap{width:58px;height:48px;border-radius:10px}
+#poster[data-format="square"] .brand-mark{width:54px;height:46px}
+#poster[data-format="square"] .brand-name{font-size:21px}
+#poster[data-format="square"] .brand-tagline{font-size:10px}
+#poster[data-format="square"] .code-chip{font-size:14px;padding:7px 9px;gap:5px}
+#poster[data-format="square"] .code-chip b{font-size:21px}
+#poster[data-format="square"] .deal-chip{font-size:19px;padding:8px 12px}
+#poster[data-format="square"] .eyebrow{font-size:13px}
+#poster[data-format="square"] .listing-title{font-size:31px}
+#poster[data-format="square"] .location{font-size:13px}
+#poster[data-format="square"] .photo{border-radius:16px}
+#poster[data-format="square"] .photo-side{gap:10px}
+#poster[data-format="square"] .photo-label{font-size:10px;padding:6px 8px;bottom:9px;right:9px}
+#poster[data-format="square"] .details{grid-template-columns:1fr 265px;gap:10px}
+#poster[data-format="square"] .details-main{padding:10px;gap:7px}
+#poster[data-format="square"] .stats{gap:6px}
+#poster[data-format="square"] .stat{min-height:75px;padding:8px 9px;border-radius:11px}
+#poster[data-format="square"] .stat-label{font-size:14px}
+#poster[data-format="square"] .stat-value{font-size:26px}
+#poster[data-format="square"] .stat-unit{font-size:14px}
+#poster[data-format="square"] .features{font-size:14px;gap:5px;padding-top:8px}
+#poster[data-format="square"] .price-box{padding:14px 16px}
+#poster[data-format="square"] .price-label{font-size:14px}
+#poster[data-format="square"] .price-value{font-size:26px}
+#poster[data-format="square"] .price-per-meter{font-size:15px}
+#poster[data-format="square"] .price-note{font-size:13px}
+#poster[data-format="square"] .footer{gap:10px;padding-top:10px}
+#poster[data-format="square"] .footer-brand b{font-size:13px}
+#poster[data-format="square"] .footer-brand span{font-size:9px}
+#poster[data-format="square"] .contacts{gap:7px}
+#poster[data-format="square"] .phone-icon{width:32px;height:32px;border-radius:10px}
+#poster[data-format="square"] .phones{font-size:24px;gap:4px}
+#poster[data-format="square"] .cta{font-size:10px;padding:9px 10px}
+#poster[data-format="square"][data-template="deal"] .price-box{padding:12px 18px;gap:12px}
+#poster[data-format="square"][data-template="deal"] .price-value{font-size:29px}
+#poster[data-format="square"][data-template="deal"] .details-main{padding:8px;gap:6px}
+#poster[data-format="square"][data-template="deal"] .stat{min-height:68px}
+#poster[data-format="story"] .gallery .photo{border-radius:24px}
+#poster[data-format="story"][data-template="photo"] .photo-side{width:320px;height:220px}
+#poster[data-format="square"][data-template="photo"] .photo-main{border-radius:18px}
+#poster[data-format="square"][data-template="photo"] .photo-side{left:12px;bottom:12px;width:210px;height:142px;gap:8px}
+#poster[data-format="square"][data-template="photo"] .photo-small{border-width:2px;border-radius:12px}
+#poster[data-format="square"][data-template="photo"] .headline{padding-right:12px;border-right-width:4px}
+#poster[data-format="square"][data-template="luxury"] .listing-title{font-size:34px}
+#poster[data-format="square"][data-template="deal"] .topbar{gap:8px}
+.phones{font-size:26px}
+/* Four distinctive additions: photo collage, architectural blueprint, gallery frame, and brand night mode. */
+#poster[data-template="mosaic"] .gallery{grid-template-columns:1fr 1fr;grid-template-rows:1.65fr 1fr;gap:12px}
+#poster[data-template="mosaic"] .photo-main{grid-column:1/-1;grid-row:1;border-radius:20px}
+#poster[data-template="mosaic"] .photo-side{display:contents}
+#poster[data-template="mosaic"] .photo-side .photo-small:first-child{grid-column:1;grid-row:2;border-radius:15px}
+#poster[data-template="mosaic"] .photo-side .photo-small:nth-child(2){grid-column:2;grid-row:2;border-radius:15px}
+#poster[data-template="mosaic"] .photo-main .photo-label{background:var(--orange)}
+#poster[data-template="mosaic"] .photo-small .photo-label{right:9px;bottom:8px;padding:6px 9px;font-size:10px}
+#poster[data-template="blueprint"]{background-image:linear-gradient(90deg,rgba(24,72,128,.07) 1px,transparent 1px),linear-gradient(0deg,rgba(24,72,128,.07) 1px,transparent 1px);background-size:36px 36px}
+#poster[data-template="blueprint"] .topbar{border-bottom:2px solid var(--navy)}
+#poster[data-template="blueprint"] .headline{padding-right:16px;border-right:6px double var(--teal);background:rgba(243,245,242,.82)}
+#poster[data-template="blueprint"] .gallery .photo{border:2px solid var(--navy);border-radius:7px}
+#poster[data-template="blueprint"] .photo-label{right:0;bottom:0;border-radius:0;background:var(--navy)}
+#poster[data-template="blueprint"] .details-main{border:2px dashed var(--teal);border-radius:8px;background:var(--paper);box-shadow:none}
+#poster[data-template="blueprint"] .stat{border-radius:6px;border:0;border-bottom:2px solid var(--orange);background:rgba(243,245,242,.75)}
+#poster[data-template="blueprint"] .price-box{border:2px solid var(--teal);border-radius:7px;box-shadow:none}
+#poster[data-template="blueprint"] .footer{border-top:2px solid var(--navy)}
+#poster[data-template="framed"] .headline{text-align:center;align-items:center;border-bottom:1px solid rgba(8,126,128,.35);padding-bottom:9px}
+#poster[data-template="framed"] .gallery .photo{border:7px solid #fff;border-radius:8px;box-shadow:0 9px 22px rgba(24,72,128,.18)}
+#poster[data-template="framed"] .photo-label{right:0;bottom:0;border-radius:0;background:var(--orange)}
+#poster[data-template="framed"] .details-main{background:rgba(243,245,242,.65);border:1px solid rgba(231,137,59,.38);border-radius:8px;box-shadow:none}
+#poster[data-template="framed"] .stat{background:#fff;border:1px solid rgba(24,72,128,.12);border-radius:8px}
+#poster[data-template="framed"] .price-box{border:4px double var(--orange);border-radius:32px 8px 32px 8px;background:var(--teal)}
+#poster[data-template="framed"] .footer{border-top:0;border-radius:14px;background:#fff;padding:12px 18px;box-shadow:0 5px 16px rgba(24,72,128,.10)}
+#poster[data-template="night"]{background-color:var(--navy);background-image:radial-gradient(circle at 2% 2%,rgba(8,126,128,.35),transparent 27%),radial-gradient(circle at 100% 100%,rgba(231,137,59,.25),transparent 24%)}
+#poster[data-template="night"] .topbar{border-color:#ffffff40}
+#poster[data-template="night"] .brand-name,#poster[data-template="night"] .footer-brand b,#poster[data-template="night"] .listing-title,#poster[data-template="night"] .features-label{color:#fff}
+#poster[data-template="night"] .brand-tagline,#poster[data-template="night"] .eyebrow{color:#9fe0d8}
+#poster[data-template="night"] .code-chip{background:#ffffff12;border-color:#ffffff42;color:#e6eeee}
+#poster[data-template="night"] .code-chip b{color:#fff}
+#poster[data-template="night"] .location{color:#d7e5e5}
+#poster[data-template="night"] .gallery .photo{border:2px solid #ffffff70}
+#poster[data-template="night"] .photo-label{background:var(--teal)}
+#poster[data-template="night"] .details-main{background:#ffffff10;border:1px solid #ffffff40;box-shadow:none}
+#poster[data-template="night"] .stat{background:#ffffff0c;border:1px solid #ffffff30}
+#poster[data-template="night"] .stat-label,#poster[data-template="night"] .stat-unit{color:#d5e3e3}
+#poster[data-template="night"] .stat-value,#poster[data-template="night"] .features{color:#fff}
+#poster[data-template="night"] .features{border-color:#ffffff3c}
+#poster[data-template="night"] .price-box{background:var(--orange);border:2px solid #fff;color:var(--navy);box-shadow:none}
+#poster[data-template="night"] .price-box:before{border-color:#ffffff45;box-shadow:0 0 0 22px #ffffff12,0 0 0 46px #ffffff0d}
+#poster[data-template="night"] .price-label,#poster[data-template="night"] .price-value,#poster[data-template="night"] .price-per-meter,#poster[data-template="night"] .price-note{color:var(--navy)}
+#poster[data-template="night"] .footer{border-color:#ffffff45}
+#poster[data-template="night"] .footer-brand span{color:#d7e5e5}
+#poster[data-template="night"] .phones{color:#fff}
+#poster[data-template="night"] .phone-icon{background:var(--orange);color:var(--navy)}
+#poster[data-template="night"] .cta{background:var(--teal);color:#fff}
+.thumb-mosaic{grid-template-columns:1fr 1fr;grid-template-rows:10% 12% 35% 14% 20% 9%;grid-template-areas:"top top" "head head" "hero hero" "left right" "detail detail" "foot foot"}
+.thumb-mosaic i:first-child{grid-area:top}.thumb-mosaic i:nth-child(2){grid-area:head}.thumb-mosaic i:nth-child(3){grid-area:hero;background:linear-gradient(135deg,#d6e7e1,#91b5ac 52%,#e8d8c5)}.thumb-mosaic i:nth-child(4){grid-area:left;background:#b8d0c8}.thumb-mosaic i:nth-child(5){grid-area:right;background:#d5c7ad}.thumb-mosaic i:nth-child(6){grid-area:detail}.thumb-mosaic i:nth-child(7){grid-area:foot}
+.thumb-blueprint{background-color:var(--paper);background-image:linear-gradient(90deg,rgba(24,72,128,.20) 1px,transparent 1px),linear-gradient(0deg,rgba(24,72,128,.20) 1px,transparent 1px);background-size:8px 8px;border-color:var(--navy);border-radius:2px}
+.thumb-blueprint i:nth-child(2){border-right:2px solid var(--teal)}.thumb-blueprint i:nth-child(3){background:linear-gradient(135deg,#d6e7e1,#91b5ac 52%,#e8d8c5);border:1px solid var(--navy)}.thumb-blueprint i:nth-child(4){border:1px dashed var(--teal);background:transparent}.thumb-blueprint i:nth-child(5){background:var(--navy)}
+.thumb-framed{background:#fbfaf6;border:2px solid var(--orange);border-radius:3px;padding:4px}.thumb-framed i:nth-child(2){background:#fbfaf6;border-bottom:1px solid var(--teal)}.thumb-framed i:nth-child(3){background:linear-gradient(135deg,#d6e7e1,#91b5ac 52%,#e8d8c5);border:2px solid #fff;box-shadow:0 1px 3px #17344a30}.thumb-framed i:nth-child(4){background:#fff;border:1px solid #e8ece7}.thumb-framed i:nth-child(5){background:var(--teal)}
+.thumb-night{background:var(--navy);border-color:var(--orange);border-radius:4px}.thumb-night i:first-child{background:#fff}.thumb-night i:nth-child(2){background:var(--navy);border:1px solid #fff}.thumb-night i:nth-child(3){background:linear-gradient(135deg,#0a686c,#184880 60%,#e7893b)}.thumb-night i:nth-child(4){background:#ffffff18;border:1px solid #ffffff70}.thumb-night i:nth-child(5){background:var(--orange)}
+@media(max-width:900px){body{padding:10px}.app{grid-template-columns:minmax(0,1fr);gap:14px}.editor{position:relative;top:auto;max-height:none;order:1}.preview{order:2}.frame{width:min(100%,680px)}}
+@media(max-width:430px){body{padding:6px}.editor{padding:15px}.fields{gap:8px}.field input,.field textarea,.field select{font-size:16px}.actions{bottom:-15px}.template-picker{gap:4px}.template-card{font-size:8px;padding:5px 2px 6px}.template-thumb{max-width:44px}}
+
+@media(max-width:900px){.template-picker{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.template-card{font-size:11px;padding:8px 4px}.template-thumb{max-width:62px}}
+@media(max-width:430px){.template-picker{gap:6px}.template-card{font-size:10px;padding:7px 3px}.template-thumb{max-width:58px}}
+.sample-library{min-width:0}.sample-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:8px}.sample-tile{min-width:0;overflow:hidden;display:flex;flex-direction:column;gap:5px;padding:6px;border:1px solid #dfe8e3;border-radius:13px;background:#fbfdfb;color:#17344a;text-align:right;cursor:pointer;transition:border-color .15s,transform .15s,box-shadow .15s}.sample-tile:hover,.sample-tile:focus-visible{border-color:#087e80;box-shadow:0 4px 14px #087e801c;transform:translateY(-1px);outline:none}.sample-tile:disabled{opacity:.6;cursor:wait}.sample-tile img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:#e8efeb}.sample-tile span{font-size:11px;font-weight:900}.sample-tile small{font-size:9px;color:#087e80}.sample-library .helper{margin:3px 0 4px;line-height:1.8}
+
+/* Social publishing workspace */
+.social-panel{border:1px solid #dde7e1;border-radius:16px;background:#f7faf8;padding:14px;margin-top:12px}
+.social-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.social-heading b{font-size:13px;color:var(--navy)}
+.social-heading span{font-size:10px;color:#708186}
+.social-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.social-card{border:1px solid #dde6e1;border-radius:12px;background:#fff;padding:9px 5px;color:#60736f;font:900 10px var(--font);display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
+.social-card.is-active{border:2px solid var(--teal);color:var(--navy);background:#eef8f5;padding:8px 4px}
+.social-card i{font-style:normal;font-size:18px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#edf3ef;color:var(--navy)}
+.social-card.is-active i{background:var(--teal);color:#fff}
+.caption-wrap{display:grid;gap:7px;margin-top:10px}
+.caption-wrap textarea{width:100%;min-height:86px;border:1px solid #dfe5e2;border-radius:12px;background:#fff;padding:10px;font:14px/1.9 var(--font);resize:vertical;color:#17344a}
+.social-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.social-actions button{padding:11px 8px}
+.video-progress{height:5px;border-radius:99px;background:#dde7e1;overflow:hidden;display:none;margin-top:9px}
+.video-progress b{display:block;height:100%;width:0;background:var(--orange);transition:width .15s linear}
+.caption-preview{font-size:11px;color:#708186;line-height:1.8;margin-top:7px}
+.photo-dialog{width:min(92vw,520px);max-height:88vh;padding:0;border:1px solid #dbe5df;border-radius:20px;background:#fff;color:var(--ink);box-shadow:0 24px 80px #17344a38}
+.photo-dialog::backdrop{background:#102c3dcc;backdrop-filter:blur(3px)}
+.photo-dialog-inner{padding:20px;overflow:auto}
+.photo-dialog-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:14px}
+.photo-dialog-heading h2{font-size:17px;color:var(--navy);margin:0}
+.photo-dialog-heading p{font-size:12px;color:#708186;line-height:1.8;margin:5px 0 0}
+.photo-dialog-close{background:#edf3ef;color:var(--navy);font-size:20px;padding:4px 11px}
+@media(max-width:430px){.social-options{grid-template-columns:repeat(2,minmax(0,1fr))}.social-actions{grid-template-columns:1fr}}
+
+@font-face{font-family:"Vazirmatn";src:url("assets/Vazirmatn-Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Vazirmatn";src:url("assets/Vazirmatn-Medium.ttf") format("truetype");font-style:normal;font-weight:500;font-display:swap}
+@font-face{font-family:"Vazirmatn";src:url("assets/Vazirmatn-Bold.ttf") format("truetype");font-style:normal;font-weight:700;font-display:swap}
+:root{--font:"Vazirmatn",Tahoma,sans-serif;--navy:#173d65;--teal:#117a75;--orange:#d8894d;--paper:#f5f7f5;--ink:#172f42;--muted:#73818a;--line:#e4eae6}
+html{scroll-behavior:smooth}
+body{padding:0;background:#f2f5f3;font-family:var(--font);font-size:14px;line-height:1.7}
+button,input,textarea,select{font-family:var(--font)}
+.app{max-width:1500px;min-height:100vh;padding:22px 28px 32px;grid-template-columns:minmax(370px,440px) minmax(0,1fr);gap:20px;align-items:start}
+.app-header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:18px;position:sticky;top:0;z-index:5;padding:12px 18px;background:#ffffffed;border:1px solid #e4eae6;border-radius:18px;box-shadow:0 8px 25px #19364b0a;backdrop-filter:blur(12px)}
+.brand-lockup{display:flex;align-items:center;gap:12px;min-width:0;color:var(--navy);text-decoration:none}
+.brand-symbol{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:#edf4f0;color:var(--navy);flex:none}
+.brand-symbol svg{width:31px;height:31px}
+.brand-lockup b,.brand-lockup small{display:block}
+.brand-lockup b{font-size:15px;font-weight:900;line-height:1.5}
+.brand-lockup small{font-size:10px;font-weight:400;color:#71818a}
+.header-tools{display:flex;align-items:center;gap:8px}
+.preview-toggle{min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 13px;border:1px solid #dce6e1;border-radius:12px;background:#fff;color:var(--navy);font:700 12px var(--font);text-decoration:none;white-space:nowrap}
+.preview-toggle{display:none}
+.editor{position:sticky;top:94px;max-height:calc(100vh - 116px);padding:19px 18px 14px;border:1px solid #e3e9e5;border-radius:20px;box-shadow:0 12px 34px #19364b0b;overflow:auto;scrollbar-width:thin;scrollbar-color:#ccd8d2 transparent}
+.editor-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:15px}
+.section-kicker{font-size:10px;font-weight:700;color:var(--teal);letter-spacing:.02em}
+.editor h1{font-size:20px;line-height:1.55;margin:2px 0;color:var(--navy);font-weight:900}
+.intro{font-size:12px;line-height:1.8;color:#71808a;margin:2px 0 0}
+.draft-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border:1px solid #e7ebe7;border-radius:99px;background:#fafbf9;color:#6e7c80;font-size:10px;white-space:nowrap}
+.draft-badge i{width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.editor-section{overflow:hidden;border:1px solid #e5ebe7;border-radius:15px;background:#fff}
+.editor-section{margin-bottom:9px}
+.editor-section summary{display:flex;align-items:center;gap:11px;min-height:65px;padding:11px 13px;background:#fbfcfa;list-style:none;cursor:pointer}
+.editor-section[open] summary{border-bottom:1px solid #edf0ed;background:#f8faf8}
+.editor-section summary::-webkit-details-marker{display:none}
+.editor-section summary::after{content:"⌄";margin-right:auto;color:#75868a;font-size:16px;transition:transform .16s ease}
+.editor-section[open] summary::after{transform:rotate(180deg)}
+.editor-section-index{width:31px;height:31px;display:grid;place-items:center;border-radius:10px;background:#edf5f1;color:var(--teal);font-size:15px;font-weight:700;flex:none}
+.editor-section-heading{display:flex;flex-direction:column;gap:1px}
+.editor-section-heading b{font-size:13px;font-weight:900;color:var(--navy)}
+.editor-section-heading small{font-size:10px;color:#78868a}
+.editor-section-body{padding:3px 14px 15px}
+.group-title{margin:14px 0 8px;font-size:12px;color:var(--navy)}
+.group-title:before{width:4px;height:15px;background:var(--teal)}
+.fields{gap:11px}
+.field{gap:5px}
+.field label{font-size:11px;color:#61737b;font-weight:700}
+.field input,.field textarea,.field select,.caption-wrap textarea{min-height:44px;border:1px solid #dfe7e2;border-radius:11px;background:#fbfcfb;padding:9px 12px;font:14px var(--font);color:#17344a;transition:border-color .15s,box-shadow .15s}
+.field input:focus,.field textarea:focus,.field select:focus,.caption-wrap textarea:focus{border-color:#73b5a1;box-shadow:0 0 0 3px #117a7516}
+.field input[type=file]{display:none}
+.field input[type=color]{min-height:42px}
+.field textarea{min-height:82px;line-height:1.8}
+.helper{font-size:10px;color:#77868a}
+.photo-picker-grid{grid-template-columns:1fr;gap:8px}
+.photo-field>label{margin-bottom:1px}
+.photo-pick-card{width:100%;min-height:74px;display:flex;align-items:center;gap:11px;padding:9px 11px;border:1px solid #e1e9e4;border-radius:13px;background:#fbfcfb;color:var(--navy);text-align:right}
+.photo-pick-card:hover,.photo-pick-card:focus-visible{border-color:#75b5a3;background:#f5faf7;outline:none}
+.photo-pick-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:#edf5f1;color:var(--teal);font-size:17px;flex:none}
+.photo-pick-copy{display:flex;flex:1;flex-direction:column;gap:2px;min-width:0}
+.photo-pick-copy b{font-size:11px}
+.photo-pick-copy small{font-size:9px;color:#7b898d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.photo-pick-thumb{width:48px;height:48px;object-fit:cover;border-radius:9px;background:#e7eeea}
+.photo-file-input{display:none}
+.logo-upload{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.upload-button{min-height:42px;padding:8px 12px;border:1px solid #dce6e1;border-radius:11px;background:#fff;color:var(--navy);font-size:11px}
+.upload-button span{display:inline-grid;place-items:center;width:22px;height:22px;margin-left:5px;border-radius:7px;background:#edf5f1;color:var(--teal)}
+.privacy-note{padding:9px 10px;border:1px solid #e7eee9;border-radius:10px;background:#f7faf7}
+.step-control{min-height:39px;padding:8px 12px;border:1px solid #e0e8e3;border-radius:10px;background:#fff;color:var(--navy);font-size:11px}
+.step-control:disabled{opacity:.4;cursor:not-allowed}
+.step-control.next{border-color:var(--teal);background:var(--teal);color:#fff}
+.actions{position:sticky;bottom:-15px;z-index:2;display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin:10px -18px -14px;padding:10px 18px 13px;border-top:1px solid #edf1ee;background:#ffffffed;backdrop-filter:blur(10px)}
+.actions button{min-height:43px;border-radius:11px;font-size:11px}
+.actions .primary{background:var(--navy)}
+.actions .secondary{border:1px solid #dbe5df;background:#fff;color:var(--navy)}
+.actions .reset-action{padding:8px 9px;color:#79868a;font-size:10px}
+.status{font-size:10px;line-height:1.7}
+.preview{min-height:calc(100vh - 120px);padding:20px;border:1px solid #e3e9e5;border-radius:20px;background:#fff;box-shadow:0 12px 34px #19364b0b}
+.preview-label{display:flex;align-items:center;justify-content:space-between;width:min(100%,720px);font-size:12px;color:#536b73}
+.frame{margin:auto}
+.social-panel{background:#f8faf8}
+.social-card{font-size:10px;min-height:74px}
+.caption-wrap label{font-size:11px!important}
+.caption-wrap textarea{font-size:12px}
+.template-picker{gap:8px}
+.template-card{font-size:10px;min-height:90px}
+.template-thumb{max-width:56px}
+.photo-dialog-inner{font-family:var(--font)}
+.photo-source-options{display:grid;gap:8px}
+.photo-source-button{width:100%;display:flex;align-items:center;gap:11px;padding:12px;border:1px solid #e1e8e3;border-radius:12px;background:#fff;color:var(--navy);text-align:right}
+.photo-source-button:hover,.photo-source-button:focus-visible{border-color:#7ab6a4;background:#f7fbf8;outline:none}
+.photo-source-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;background:#edf5f1;color:var(--teal);font-size:17px;flex:none}
+.photo-source-text{display:flex;flex-direction:column;gap:3px}
+.photo-source-text b{font-size:11px}
+.photo-source-text small{font-size:9px;color:#76858a}
+.sample-choice-panel{margin-top:12px;padding:10px;border-radius:12px;background:#f7faf8}
+.sample-choice-panel>p{font-size:10px;color:#65777e;line-height:1.8}
+button:focus-visible,a:focus-visible{outline:3px solid #d8894d;outline-offset:2px}
+@media(max-width:980px){
+  .app{grid-template-columns:minmax(0,1fr);gap:12px;padding:0 0 20px}
+  .app-header{grid-column:1;border-radius:0;padding:10px 15px}
+  .editor{position:relative;top:auto;max-height:none;order:1;margin:0 12px;padding:16px 14px 14px;overflow:visible}
+  .preview{display:none;order:2;margin:0 12px;min-height:0;padding:14px}
+  .preview-toggle{display:inline-flex}
+  .app.show-preview .editor{display:none}
+  .app.show-preview .preview{display:flex}
+  .app.show-preview .preview-toggle{background:#eff6f2;border-color:#b9d5ca}
+}
+@media(max-width:560px){
+  body{padding:0 0 78px}
+  .app-header{min-height:66px;gap:8px;padding:8px 11px}
+  .brand-symbol{width:39px;height:39px;border-radius:12px}
+  .brand-symbol svg{width:26px;height:26px}
+  .brand-lockup{gap:8px}
+  .brand-lockup b{font-size:12px}
+  .brand-lockup small{font-size:8px}
+  .header-tools{gap:5px}
+  .preview-toggle{min-height:37px;padding:7px 9px;font-size:9px}
+  .editor{margin:9px 8px;padding:14px 12px 12px;border-radius:16px}
+  .editor h1{font-size:18px}
+  .intro{font-size:10px}
+  .draft-badge{font-size:9px;padding:5px 7px}
+  .editor-section summary{min-height:58px;padding:9px 10px}
+  .editor-section-body{padding:1px 10px 12px}
+  .fields{grid-template-columns:1fr;gap:9px}
+  .field.wide{grid-column:auto}
+  .field input,.field textarea,.field select{min-height:46px;font-size:15px}
+  .photo-pick-card{min-height:66px}
+  .actions{position:fixed;left:0;right:0;bottom:0;z-index:20;grid-template-columns:1fr 1.25fr;gap:8px;margin:0;padding:9px 12px calc(9px + env(safe-area-inset-bottom));border:0;border-top:1px solid #e4ebe6;background:#fffffff5;box-shadow:0 -8px 22px #17344a12}
+  .actions button{min-height:43px}
+  .actions .reset-action{display:none}
+  .social-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .template-picker{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .template-card{font-size:9px;min-height:80px;padding:6px 3px}
+  .template-thumb{max-width:45px}
+  .preview{margin:8px;padding:12px}
+  .photo-dialog-inner{padding:16px}
+}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="app-header">
+  <a class="brand-lockup" href="./" aria-label="املاک مهندسان، صفحهٔ ساخت فایل">
+    <span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M4 19.5 20 6l16 13.5V35H24V24h-8v11H4z" fill="currentColor"/><path d="M25 7h7v9l-7-5z" fill="#e7893b"/></svg></span>
+    <span><b>املاک مهندسان</b><small>استودیو فایل و محتوای ملکی</small></span>
+  </a>
+  <div class="header-tools">
+    <button class="preview-toggle" id="togglePreview" type="button" aria-pressed="false"><span aria-hidden="true">◉</span> پیش‌نمایش</button>
+  </div>
+</header>
+<section class="editor" aria-label="فرم ویرایش پوستر">
+<div class="editor-heading"><div><span class="section-kicker">ساخت فایل جدید</span><h1>اطلاعات فایل را وارد کنید</h1><p class="intro">بخش‌های موردنیاز را باز کنید و فقط مقدارهای قابل‌تغییر را وارد کنید.</p></div><span class="draft-badge"><i></i> پیش‌نویس</span></div>
+<details class="editor-section" data-editor-section="basics" open><summary><span class="editor-section-index" aria-hidden="true">⌂</span><span class="editor-section-heading"><b>اطلاعات اصلی ملک</b><small>نام دفتر، کد، نوع معامله و موقعیت</small></span></summary><div class="editor-section-body"><div class="group-title">لوگوی دفتر</div>
+<div class="fields"><div class="field wide"><label for="logoFile">لوگوی دفتر</label><div class="logo-upload"><button class="upload-button" id="chooseLogo" type="button"><span aria-hidden="true">↑</span> انتخاب تصویر لوگو</button><span class="helper">اختیاری · تصویر واضح با پس‌زمینهٔ ساده بهتر است</span></div><input id="logoFile" type="file" accept="image/*" hidden></div></div>
+<div class="group-title">هویت دفتر</div><div class="fields"><div class="field"><label for="brandName">نام دفتر</label><input id="brandName" data-field="brandName" value="املاک مهندسان" autocomplete="off"></div><div class="field"><label for="brandTagline">زیرنویس دفتر</label><input id="brandTagline" data-field="brandTagline" value="مشاورین املاک مهندسان" autocomplete="off"></div><div class="field"><label for="code">کد فایل</label><input id="code" data-field="code" value="۱۹۰۵" autocomplete="off"></div><div class="field"><label for="deal">نوع معامله</label><select id="deal" data-field="deal"><option>فروش</option><option>خرید</option><option>رهن کامل</option><option>اجاره</option><option>رهن و اجاره</option><option>پیش‌فروش</option><option>معاوضه</option><option>مشارکت</option><option>سایر موارد</option></select></div></div><div class="group-title">عنوان و موقعیت</div><div class="fields"><div class="field wide"><label for="listingTitle">عنوان ملک</label><input id="listingTitle" data-field="listingTitle" value="ویلای مدرن با فضای باز" autocomplete="off"></div><div class="field wide"><label for="location">شهر و محله</label><input id="location" data-field="location" value="نام شهر و محله را وارد کنید" autocomplete="off"></div></div>
+</div></details><details class="editor-section" data-editor-section="photos"><summary><span class="editor-section-index" aria-hidden="true">▧</span><span class="editor-section-heading"><b>عکس‌های ملک</b><small>از گالری، دوربین یا عکس‌های آماده</small></span></summary><div class="editor-section-body"><div class="group-title">عکس‌های ملک</div>
+<div class="fields photo-picker-grid">
+  <div class="field wide photo-field">
+    <label>عکس بزرگ اصلی</label>
+    <button class="photo-pick-card" type="button" data-photo-slot="photo1" aria-haspopup="dialog" aria-label="انتخاب عکس بزرگ اصلی">
+      <span class="photo-pick-mark" aria-hidden="true">▣</span>
+      <span class="photo-pick-copy"><b>انتخاب عکس اصلی</b><small data-photo-status="photo1">دوربین، گالری یا عکس آماده را انتخاب کن</small></span>
+      <img class="photo-pick-thumb" data-photo-thumb="photo1" alt="" hidden>
+    </button>
+    <input id="photo1" class="photo-file-input" type="file" accept="image/*" aria-label="فایل عکس اصلی">
+  </div>
+  <div class="field photo-field">
+    <label>عکس فرعی ۱</label>
+    <button class="photo-pick-card" type="button" data-photo-slot="photo2" aria-haspopup="dialog" aria-label="انتخاب عکس فرعی ۱">
+      <span class="photo-pick-mark" aria-hidden="true">▣</span>
+      <span class="photo-pick-copy"><b>انتخاب عکس فرعی ۱</b><small data-photo-status="photo2">دوربین، گالری یا عکس آماده را انتخاب کن</small></span>
+      <img class="photo-pick-thumb" data-photo-thumb="photo2" alt="" hidden>
+    </button>
+    <input id="photo2" class="photo-file-input" type="file" accept="image/*" aria-label="فایل عکس فرعی ۱">
+  </div>
+  <div class="field photo-field">
+    <label>عکس فرعی ۲</label>
+    <button class="photo-pick-card" type="button" data-photo-slot="photo3" aria-haspopup="dialog" aria-label="انتخاب عکس فرعی ۲">
+      <span class="photo-pick-mark" aria-hidden="true">▣</span>
+      <span class="photo-pick-copy"><b>انتخاب عکس فرعی ۲</b><small data-photo-status="photo3">دوربین، گالری یا عکس آماده را انتخاب کن</small></span>
+      <img class="photo-pick-thumb" data-photo-thumb="photo3" alt="" hidden>
+    </button>
+    <input id="photo3" class="photo-file-input" type="file" accept="image/*" aria-label="فایل عکس فرعی ۲">
+  </div>
+</div>
+<p class="helper">برای هر جای عکس، از دوربین عکس بگیر، از گالری انتخاب کن یا یکی از عکس‌های آماده را بگذار.</p>
+</div></details><details class="editor-section" data-editor-section="property"><summary><span class="editor-section-index" aria-hidden="true">◈</span><span class="editor-section-heading"><b>مشخصات و قیمت</b><small>متراژ، امکانات و جزئیات معامله</small></span></summary><div class="editor-section-body"><div class="group-title">مشخصات ملک</div><p class="helper">عنوان و واحدها ثابت‌اند؛ فقط مقدارها را وارد یا ویرایش کنید.</p>
+<div class="fields">
+
+  <div class="field"><label for="area">متراژ (متر مربع)</label><input id="area" data-field="area" value="۱۲۰" inputmode="decimal" autocomplete="off"></div>
+
+
+  <div class="field"><label for="rooms">تعداد خواب</label><input id="rooms" data-field="rooms" value="۳" inputmode="decimal" autocomplete="off"></div>
+
+  <div class="field"><label for="floor">طبقه</label><input id="floor" data-field="floor" value="۱" inputmode="decimal" autocomplete="off"></div>
+
+  <div class="field"><label for="unitCount">تعداد واحد ساختمان</label><input id="unitCount" data-field="unitCount" value="۲" inputmode="decimal" autocomplete="off"></div>
+
+
+  <div class="field"><label for="yearBuilt">سال ساخت</label><input id="yearBuilt" data-field="yearBuilt" value="۱۴۰۰" inputmode="decimal" autocomplete="off"></div>
+
+  <div class="field"><label for="parkingStatus">وضعیت پارکینگ</label><select id="parkingStatus" data-field="parkingStatus"><option>دارد</option><option>ندارد</option></select></div>
+  <div class="field"><label for="parkingType">نوع پارکینگ</label><select id="parkingType" data-field="parkingType"><option>اصلی</option><option>مزاحم</option></select></div>
+
+  <div class="field wide"><label for="features">امکانات مهم</label><input id="features" data-field="features" value="آسانسور  |  نورگیر  |  انباری" autocomplete="off"></div>
+</div>
+<div class="fields price-mode-group" id="salePriceFields">
+  <div class="field">
+    <label for="totalPrice">قیمت کل · پیش‌فرض: میلیارد تومان</label>
+    <div class="money-input-row auto-unit-row"><input id="totalPrice" data-field="totalPrice" inputmode="decimal" placeholder="مثلاً ۱۵ میلیارد" autocomplete="off"><input type="hidden" id="totalPriceUnit" data-field="totalPriceUnit" value="billion"></div>
+    <output class="money-reading" id="totalPriceSummary" aria-live="polite">واحد فعلی: تومان</output>
+  </div>
+  <div class="field">
+    <label for="pricePerMeter">قیمت هر متر مربع · پیش‌فرض: میلیون تومان</label>
+    <div class="money-input-row auto-unit-row"><input id="pricePerMeter" data-field="pricePerMeter" inputmode="decimal" placeholder="مثلاً ۱۵۰ میلیون" autocomplete="off"><input type="hidden" id="pricePerMeterUnit" data-field="pricePerMeterUnit" value="million"></div>
+    <output class="money-reading" id="pricePerMeterSummary" aria-live="polite">واحد فعلی: تومان</output>
+  </div>
+  <div class="field wide" id="priceCalculatorHelp"><div class="price-calculator-note"><p>قیمت کل و قیمت هر متر مربع با متراژ به‌صورت دوطرفه محاسبه می‌شوند. برای عدد تنها، قیمت کل میلیارد تومان و قیمت متری میلیون تومان در نظر گرفته می‌شود؛ اگر واحد دیگری را همراه عدد بنویسی، سامانه همان واحد را تشخیص می‌دهد. مبلغ خوانده‌شده و معادل تومانی زیر هر کادر نمایش داده می‌شود.</p></div></div>
+</div>
+<div class="fields price-mode-group" id="rentPriceFields" hidden>
+  <div class="field" id="depositField">
+    <label for="depositAmount">مبلغ رهن / ودیعه</label>
+    <div class="money-input-row"><input id="depositAmount" data-field="depositAmount" inputmode="decimal" placeholder="مثلاً ۵۰۰" autocomplete="off"><select id="depositUnit" data-field="depositUnit" aria-label="واحد مبلغ رهن"><option value="toman">تومان</option><option value="thousand">هزار تومان</option><option value="million">میلیون تومان</option><option value="billion">میلیارد تومان</option><option value="trillion">تریلیون تومان</option></select></div>
+    <output class="money-reading" id="depositSummary" aria-live="polite">واحد فعلی: تومان</output>
+  </div>
+  <div class="field" id="monthlyRentField">
+    <label for="monthlyRent">اجارهٔ ماهانه</label>
+    <div class="money-input-row"><input id="monthlyRent" data-field="monthlyRent" inputmode="decimal" placeholder="برای رهن کامل صفر بزن" autocomplete="off"><select id="monthlyRentUnit" data-field="monthlyRentUnit" aria-label="واحد اجارهٔ ماهانه"><option value="toman">تومان</option><option value="thousand">هزار تومان</option><option value="million">میلیون تومان</option><option value="billion">میلیارد تومان</option><option value="trillion">تریلیون تومان</option></select></div>
+    <output class="money-reading" id="monthlyRentSummary" aria-live="polite">واحد فعلی: تومان</output>
+  </div>
+  <div class="field wide"><div class="price-calculator-note"><p>برای «رهن کامل» نوع معامله را همان‌طور انتخاب کن؛ یا در «رهن و اجاره» مبلغ اجاره را صفر بگذار. در هر دو حالت پوستر عبارت «رهن کامل» را نشان می‌دهد.</p></div></div>
+</div>
+<div class="fields price-mode-group" id="partnershipPriceFields" hidden>
+  <div class="field wide">
+    <label for="partnershipValue">قیمت کل واحد / ارزش کل ملک</label>
+    <div class="money-input-row"><input id="partnershipValue" data-field="partnershipValue" inputmode="decimal" placeholder="مثلاً ۱۵" autocomplete="off"><select id="partnershipUnit" data-field="partnershipUnit" aria-label="واحد ارزش کل ملک"><option value="toman">تومان</option><option value="thousand">هزار تومان</option><option value="million">میلیون تومان</option><option value="billion">میلیارد تومان</option><option value="trillion">تریلیون تومان</option></select></div>
+    <output class="money-reading" id="partnershipSummary" aria-live="polite">واحد فعلی: تومان</output>
+  </div>
+  <div class="field wide"><label for="partnershipTerms">شرایط یا توضیحات مشارکت</label><input id="partnershipTerms" data-field="partnershipTerms" value="" autocomplete="off" placeholder="مثلاً سهم سازنده و مالک یا زمان‌بندی ساخت"></div>
+</div>
+<div class="fields price-mode-group" id="manualPriceField" hidden>
+  <div class="field wide"><label for="price">قیمت یا شرایط معامله</label><input id="price" data-field="price" value="قیمت را وارد کنید" autocomplete="off" placeholder="مثلاً توضیح معاوضه یا شرایط دیگر"></div>
+</div>
+<div class="fields">
+  <div class="field wide" id="priceNoteField"><label for="priceNote">نوشتهٔ زیر قیمت</label><input id="priceNote" data-field="priceNote" value="برای جزئیات بیشتر تماس بگیرید" autocomplete="off"></div>
+</div>
+</div></details><details class="editor-section" data-editor-section="contact"><summary><span class="editor-section-index" aria-hidden="true">☎</span><span class="editor-section-heading"><b>تماس و نوشتهٔ پایانی</b><small>شماره‌ها و متن پایین پوستر</small></span></summary><div class="editor-section-body"><div class="group-title">پایین پوستر و تماس</div><div class="fields"><div class="field wide"><label for="footerText">زیرنویس پایین پوستر</label><input id="footerText" data-field="footerText" value="مشاورهٔ دقیق، انتخاب مطمئن" autocomplete="off"></div><div class="field"><label for="phone1">شماره تماس اول</label><input id="phone1" data-field="phone1" value="021-33095295" dir="ltr" inputmode="tel" autocomplete="tel"></div><div class="field"><label for="phone2">شماره تماس دوم (اختیاری)</label><input id="phone2" data-field="phone2" value="" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="اگر شمارهٔ دوم داری وارد کن"></div><div class="field wide"><label for="ctaText">متن دعوت به تماس</label><input id="ctaText" data-field="ctaText" value="برای بازدید و اطلاعات تماس بگیرید" autocomplete="off"></div></div>
+</div></details><details class="editor-section" data-editor-section="appearance"><summary><span class="editor-section-index" aria-hidden="true">✦</span><span class="editor-section-heading"><b>ظاهر و اندازهٔ پوستر</b><small>رنگ، طرح و اندازهٔ خروجی</small></span></summary><div class="editor-section-body"><div class="group-title">رنگ‌ها (اگر خواستی تغییر بده)</div>
+<div class="fields"><div class="field"><label for="colorPrimary">آبی لوگو</label><input id="colorPrimary" type="color" data-color="navy" value="#184880"></div><div class="field"><label for="colorSecondary">فیروزه‌ای</label><input id="colorSecondary" type="color" data-color="teal" value="#087e80"></div><div class="field"><label for="colorAccent">نارنجی</label><input id="colorAccent" type="color" data-color="orange" value="#e7893b"></div><div class="field"><label for="colorPaper">پس‌زمینه</label><input id="colorPaper" type="color" data-color="paper" value="#f3f5f2"></div></div>
+<div class="group-title">انتخاب طرح پوستر</div><p class="helper template-help">اطلاعاتت در همهٔ طرح‌ها یکی می‌ماند؛ فقط ظاهر پوستر عوض می‌شود.</p>
+<div class="template-picker" role="group" aria-label="انتخاب طرح پوستر">
+<button class="template-card" type="button" data-template-choice="classic" aria-pressed="true"><span class="template-thumb thumb-classic"><i></i><i></i><i></i><i></i><i></i></span><span>اصلی</span></button>
+<button class="template-card" type="button" data-template-choice="photo" aria-pressed="false"><span class="template-thumb thumb-photo"><i></i><i></i><i></i><i></i><i></i></span><span>عکس‌محور</span></button>
+<button class="template-card" type="button" data-template-choice="editorial" aria-pressed="false"><span class="template-thumb thumb-editorial"><i></i><i></i><i></i><i></i><i></i></span><span>مجله‌ای</span></button>
+<button class="template-card" type="button" data-template-choice="luxury" aria-pressed="false"><span class="template-thumb thumb-luxury"><i></i><i></i><i></i><i></i><i></i></span><span>لوکس</span></button>
+<button class="template-card" type="button" data-template-choice="deal" aria-pressed="false"><span class="template-thumb thumb-deal"><i></i><i></i><i></i><i></i><i></i></span><span>قیمت‌محور</span></button>
+<button class="template-card" type="button" data-template-choice="mosaic" aria-pressed="false"><span class="template-thumb thumb-mosaic"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>کلاژ</span></button>
+<button class="template-card" type="button" data-template-choice="blueprint" aria-pressed="false"><span class="template-thumb thumb-blueprint"><i></i><i></i><i></i><i></i><i></i></span><span>معماری</span></button>
+<button class="template-card" type="button" data-template-choice="framed" aria-pressed="false"><span class="template-thumb thumb-framed"><i></i><i></i><i></i><i></i><i></i></span><span>قاب‌گالری</span></button>
+<button class="template-card" type="button" data-template-choice="night" aria-pressed="false"><span class="template-thumb thumb-night"><i></i><i></i><i></i><i></i><i></i></span><span>تیره</span></button>
+</div>
+<div class="fields format-field"><div class="field wide"><label for="outputFormat">اندازهٔ تصویر برای انتشار</label><select id="outputFormat"><option value="feed">پست و پیام‌رسان — ۱۰۸۰ × ۱۳۵۰</option><option value="story">استوری و وضعیت — ۱۰۸۰ × ۱۹۲۰</option><option value="square">مربع — ۱۰۸۰ × ۱۰۸۰</option></select></div></div>
+<div class="social-panel" aria-label="خروجی شبکه‌های اجتماعی">
+  <div class="social-heading"><b>خروجی شبکه اجتماعی</b><span>قالب آمادهٔ انتشار</span></div>
+  <div class="social-options" role="group" aria-label="انتخاب نوع خروجی">
+    <button class="social-card is-active" type="button" data-social="post" aria-pressed="true"><i>▧</i><span>پست اینستاگرام</span></button>
+    <button class="social-card" type="button" data-social="story" aria-pressed="false"><i>◫</i><span>استوری</span></button>
+    <button class="social-card" type="button" data-social="reel" aria-pressed="false"><i>▶</i><span>ویدیو ریلز</span></button>
+    <button class="social-card" type="button" data-social="channel" aria-pressed="false"><i>↗</i><span>کانال و تلگرام</span></button>
+  </div>
+  <div class="caption-wrap">
+    <label for="socialCaption" style="font-size:12px;color:#65777e;font-weight:800">کپشن آمادهٔ انتشار</label>
+    <textarea id="socialCaption" aria-label="کپشن آماده"></textarea>
+  </div>
+  <div class="caption-preview" id="captionPreview"></div>
+  <div class="social-actions">
+      <button class="secondary" id="copyCaption" type="button">کپی کپشن</button>
+      <button class="primary" id="makeSocialOutput" type="button">ساخت خروجی آماده</button>
+  </div>
+  <div class="video-progress" id="videoProgress"><b></b></div>
+</div>
+  </div></details>
+  <div class="actions"><button class="primary" id="download" type="button"><span aria-hidden="true">↓</span> دانلود تصویر</button><button class="secondary reset-action" id="reset" type="button" aria-label="شروع دوباره">از نو</button></div>
+<div class="status" id="status" aria-live="polite"></div>
+</section>
+<section class="preview" aria-label="پیش‌نمایش زنده"><div class="preview-label">پیش‌نمایش پوستر — <span id="previewDimensions">۱۰۸۰ × ۱۳۵۰</span></div><div class="frame" id="frame"><article id="poster" data-template="classic" data-format="feed" aria-label="پوستر معرفی ملک">
+<header class="topbar"><div class="brand"><div class="brand-mark-wrap"><img class="brand-mark" id="brandLogo" alt="نشان املاک مهندسان" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 140'%3E%3Crect width='180' height='140' rx='18' fill='%23fff'/%3E%3Cpath d='M26 86l64-54 64 54v30H112V98H68v18H26z' fill='%23184880'/%3E%3Cpath d='M112 38h20v26l-20-16z' fill='%23e7893b'/%3E%3C/svg%3E"></div><div class="brand-copy"><div class="brand-name" data-bind="brandName">املاک مهندسان</div><div class="brand-tagline" data-bind="brandTagline">مشاورین املاک مهندسان</div></div></div><div class="top-meta"><div class="code-chip"><span>کد فایل</span><b data-bind="code">۱۹۰۵</b></div><div class="deal-chip" data-bind="deal">فروش</div></div></header>
+<section class="headline"><div class="eyebrow">فایل ویژه</div><div class="listing-title" data-bind="listingTitle">ویلای مدرن با فضای باز</div><div class="location"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.2" stroke="currentColor" stroke-width="2"/></svg><span data-bind="location">نام شهر و محله را وارد کنید</span></div></section>
+<section class="gallery" aria-label="عکس‌های ملک"><div class="photo photo-main" id="photoBox1"><img alt="نمای اصلی ملک"><div class="placeholder" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="5" y="8" width="38" height="32" rx="6" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="19" r="3.5" stroke="currentColor" stroke-width="2"/><path d="m8 35 11-10 7 6 5-5 9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><div class="photo-side"><div class="photo photo-small" id="photoBox2"><img alt="عکس فضای داخلی"><div class="placeholder" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="5" y="8" width="38" height="32" rx="6" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="19" r="3.5" stroke="currentColor" stroke-width="2"/><path d="m8 35 11-10 7 6 5-5 9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><div class="photo photo-small" id="photoBox3"><img alt="عکس جزئیات ملک"><div class="placeholder" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="5" y="8" width="38" height="32" rx="6" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="19" r="3.5" stroke="currentColor" stroke-width="2"/><path d="m8 35 11-10 7 6 5-5 9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></div></section>
+<section class="details"><div class="details-main"><div class="stats">
+<div class="stat"><span class="stat-label">متراژ</span><div><b class="stat-value" data-bind="area">۱۲۰</b><span class="stat-unit">متر مربع</span></div></div>
+<div class="stat"><span class="stat-label">تعداد خواب</span><div><b class="stat-value" data-bind="rooms">۳</b></div></div>
+<div class="stat"><span class="stat-label">سال ساخت</span><div><b class="stat-value" data-bind="yearBuilt">۱۴۰۰</b></div></div>
+<div class="stat"><span class="stat-label">طبقه</span><div><b class="stat-value" data-bind="floor">۱</b></div></div>
+<div class="stat"><span class="stat-label">تعداد واحد</span><div><b class="stat-value" data-bind="unitCount">۲</b><span class="stat-unit">واحد</span></div></div>
+<div class="stat"><span class="stat-label">پارکینگ</span><div><b class="stat-value" data-bind="parking">دارد</b><span class="stat-unit" id="parkingTypeOutput" data-bind="parkingType">اصلی</span></div></div>
+</div><div class="features"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="features-label">امکانات</span><span data-bind="features">آسانسور  |  نورگیر  |  انباری</span></div></div>
+<div class="price-box"><div class="price-label">قیمت / شرایط معامله</div><div class="price-value" data-bind="price">قیمت را وارد کنید</div><div class="price-per-meter" id="pricePerMeterOutput" data-bind="pricePerMeter" aria-live="polite" style="display:none"></div><div class="price-note" data-bind="priceNote">برای جزئیات بیشتر تماس بگیرید</div></div></section>
+<footer class="footer"><div class="footer-brand"><b data-bind="brandName">املاک مهندسان</b><span data-bind="footerText">مشاورهٔ دقیق، انتخاب مطمئن</span></div><div class="contacts"><div class="phone-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3h3l1.5 4-2 1.5a15 15 0 0 0 6 6l1.5-2 4 1.5v3c0 1.1-.9 2-2 2C10.7 19.5 4.5 13.3 4.5 5c0-1.1.9-2 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div><div class="phones"><span data-bind="phone1">021-33095295</span><span data-bind="phone2"></span></div></div><div class="cta" data-bind="ctaText">برای بازدید و اطلاعات تماس بگیرید</div></footer>
+</article></div></section>
+</main>
+<dialog class="photo-dialog" id="photoSourceDialog" aria-labelledby="photoDialogTitle">
+  <div class="photo-dialog-inner">
+    <div class="photo-dialog-heading">
+      <div><h2 id="photoDialogTitle">عکس را از کجا انتخاب می‌کنی؟</h2><p>برای <b id="photoDialogSlot">عکس بزرگ اصلی</b> یکی از سه راه را انتخاب کن.</p></div>
+      <button class="photo-dialog-close" id="photoDialogClose" type="button" aria-label="بستن پنجره">×</button>
+    </div>
+    <div class="photo-source-options">
+      <button class="photo-source-button" id="photoFromGallery" type="button"><span class="photo-source-icon" aria-hidden="true">▧</span><span class="photo-source-text"><b>انتخاب از گالری</b><small>یک عکس ذخیره‌شده در گوشی یا رایانه را انتخاب کن</small></span></button>
+      <button class="photo-source-button" id="photoFromCamera" type="button"><span class="photo-source-icon" aria-hidden="true">◉</span><span class="photo-source-text"><b>عکس‌برداری با دوربین</b><small>دوربین پشت گوشی برای عکس ملک باز می‌شود</small></span></button>
+      <button class="photo-source-button" id="photoFromSamples" type="button" aria-expanded="false"><span class="photo-source-icon" aria-hidden="true">▦</span><span class="photo-source-text"><b>استفاده از عکس‌های آماده</b><small>اگر عکس ملک را نداری، یکی از نمونه‌ها را انتخاب کن</small></span></button>
+    </div>
+    <div class="sample-choice-panel" id="samplePhotoChoices" hidden>
+      <p>این‌ها عکس‌های نمونهٔ عمومی هستند، نه تصویر واقعی ملک. یکی را برای همین جای عکس انتخاب کن:</p>
+      <div class="sample-gallery" id="samplePhotoGallery">
+        <button class="sample-tile" type="button" data-sample-id="living-room" aria-label="استفاده از عکس نمونهٔ پذیرایی روشن"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="نمونهٔ پذیرایی روشن" loading="lazy"><span>پذیرایی روشن</span><small>انتخاب تصویر</small></button>
+        <button class="sample-tile" type="button" data-sample-id="kitchen" aria-label="استفاده از عکس نمونهٔ آشپزخانهٔ مدرن"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="نمونهٔ آشپزخانهٔ مدرن" loading="lazy"><span>آشپزخانهٔ مدرن</span><small>انتخاب تصویر</small></button>
+        <button class="sample-tile" type="button" data-sample-id="bedroom" aria-label="استفاده از عکس نمونهٔ اتاق خواب"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="نمونهٔ اتاق خواب" loading="lazy"><span>اتاق خواب</span><small>انتخاب تصویر</small></button>
+        <button class="sample-tile" type="button" data-sample-id="exterior" aria-label="استفاده از عکس نمونهٔ نمای ساختمان"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="نمونهٔ نمای ساختمان" loading="lazy"><span>نمای ساختمان</span><small>انتخاب تصویر</small></button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+
+<!-- html2canvas is loaded on demand when the user exports the poster. -->
+<script src="assets/pricing.js" defer></script>
+<script src="assets/editor.js" defer></script>
+</body>
+</html>
